@@ -1,0 +1,15 @@
+{
+  "project_name": "t1_555_blinker",
+  "layers": 2,
+  "board_outline_mm": {"width": 30.0, "height": 20.0, "tolerance": 0.5},
+  "component_count": null,
+  "bom_rows": null,
+  "assertions": {
+    "sch_drc_violations": 0,
+    "pcb_drc_violations": 0,
+    "all_parts_have_lcsc": true,
+    "nets_match_spec": true,
+    "artifacts": ["Gerber.zip", "BOM.xlsx", "PnP.csv", "netlist.net", "sch.png"]
+  },
+  "_note": "component_count 与 bom_rows 需首次真跑通后回填实测值，禁止凭空填写"
+}

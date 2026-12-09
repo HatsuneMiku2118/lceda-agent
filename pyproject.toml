@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lceda-agent"
+version = "0.1.0"
+description = "自然语言硬件需求到嘉立创EDA工程的可复现 Agent"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6.0"]
+
+[project.scripts]
+lceda-agent = "lceda_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

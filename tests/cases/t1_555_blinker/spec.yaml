@@ -1,0 +1,39 @@
+project_name: t1_555_blinker
+layers: 2
+board_outline_mm:
+  width: 30.0
+  height: 20.0
+  tolerance: 0.5
+components:
+  - {ref: U1, part: NE555DR, footprint: SOIC-8, qty: 1}
+  - {ref: U2, part: TP4056, footprint: SOP-8, qty: 1}
+  - {ref: Q1, part: AO3400A, footprint: SOT-23, qty: 1}
+  - {ref: D1, part: LED-GREEN, footprint: 0805, qty: 1}
+  - {ref: D2, part: LED-RED, footprint: 0805, qty: 1}
+  - {ref: R1, part: 10k, footprint: 0805, qty: 1}
+  - {ref: R2, part: 100k, footprint: 0805, qty: 1}
+  - {ref: R3, part: 1k, footprint: 0805, qty: 1}
+  - {ref: R4, part: 220R, footprint: 0805, qty: 2}
+  - {ref: R5, part: 1.2k, footprint: 0805, qty: 1}
+  - {ref: C1, part: 100nF, footprint: 0805, qty: 2}
+  - {ref: C2, part: 10uF, footprint: 0805, qty: 2}
+  - {ref: C3, part: 1uF, footprint: 0805, qty: 1}
+  - {ref: J1, part: USB-C-16P, footprint: USB-C-SMD-16P, qty: 1}
+  - {ref: BT1, part: PH2.0-2P, footprint: CONN-PH2.0-2P, qty: 1}
+nets:
+  - {name: VBUS, pins: [J1.A4, J1.B4, U2.4]}
+  - {name: GND, pins: [J1.A1, J1.B1, U2.3, U1.1, C1.1, C2.1, D1.2, D2.2]}
+  - {name: VBAT, pins: [U2.5, BT1.1, U1.8]}
+  - {name: TIMER_DIS, pins: [U1.7, R1.1, R2.1]}
+  - {name: TIMER_THR, pins: [U1.6, U1.2, C1.2, R2.2]}
+  - {name: LED_GATE, pins: [U1.3, R3.1]}
+  - {name: LED_A, pins: [R3.2, Q1.1]}
+  - {name: LED_DRIVE, pins: [Q1.3, R4.1]}
+  - {name: CHG_STAT, pins: [U2.7, R5.1, D2.1]}
+  - {name: PROG, pins: [U2.2, R5.2]}
+assertions:
+  sch_drc_violations: 0
+  pcb_drc_violations: 0
+  all_parts_have_lcsc: true
+  nets_match_spec: true
+  artifacts: [Gerber.zip, BOM.xlsx, PnP.csv, netlist.net, sch.png]
