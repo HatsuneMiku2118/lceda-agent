@@ -13,7 +13,7 @@ W1 仓库骨架阶段，已实现：
 - `Backend`：客户端可执行文件探测（`lceda-pro` / `easyeda-pro`）、版本比对、统一 JSON 信封解析、每步调用落盘 `runs/<run_id>/`
 - `session`：会话上下文管理器，异常路径也执行 `session close --destroy`
 - `spec`：结构化需求加载与校验
-- `doctor` / `spec validate` 两个 CLI 子命令
+- `doctor` / `probe` / `spec validate` 三个 CLI 子命令
 - 离线单元测试
 
 环境已验证：客户端 4.1.128，`doctor` 返回 `ok:true`，`open`/`session close --destroy` 会话链路打通（`connected:true`）。
@@ -63,11 +63,12 @@ cp .env.example .env
 
 ```bash
 lceda-agent doctor
+lceda-agent probe
 lceda-agent spec validate --path tests/cases/t1_555_blinker/spec.yaml
 python -m unittest discover -s tests
 ```
 
-`doctor` 输出客户端路径、版本、CLI 可用性；CLI 可用时附带 `lceda-pro doctor` 原始返回。
+`doctor` 输出客户端路径、版本、CLI 可用性；CLI 可用时附带 `lceda-pro doctor` 原始返回。`probe` 会开启一个隐藏会话，通过 `invoke` 读取编辑器版本与运行模式，结束自动 `session close --destroy`。
 
 ## 测试案例
 

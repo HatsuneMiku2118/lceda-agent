@@ -3,6 +3,18 @@ import json
 
 from . import spec as spec_mod
 from .backend import MIN_CLI_VERSION, Backend
+from .envelope import BackendError, check
+from .session import session
+
+PROBE_JS = """
+const env = eda.sys_Environment;
+return {
+  isClient: env.isClient(),
+  isHalfOffline: env.isHalfOfflineMode(),
+  version: env.getEditorCurrentVersion(),
+  compiled: env.getEditorCompliedDate()
+};
+"""
 
 
 def cmd_doctor(args):
@@ -28,6 +40,18 @@ def cmd_doctor(args):
     return 0 if info["cli_available"] else 2
 
 
+def cmd_probe(args):
+    backend = Backend(exe=args.exe)
+    try:
+        with session(backend, headless=not args.visible) as session_id:
+            value = check(backend.invoke(session_id, PROBE_JS), strict_value=True)
+    except BackendError as exc:
+        print(json.dumps({"ok": False, "error": exc.error}, ensure_ascii=False, indent=2))
+        return 1
+    print(json.dumps({"ok": True, "value": value, "run_log": str(backend.run_dir)}, ensure_ascii=False, indent=2))
+    return 0
+
+
 def cmd_spec_validate(args):
     try:
         loaded = spec_mod.load(args.path)
@@ -50,6 +74,11 @@ def build_parser():
     doctor = sub.add_parser("doctor", help="探测客户端与 CLI 可用性")
     doctor.add_argument("--exe", help="客户端可执行文件路径")
     doctor.set_defaults(func=cmd_doctor)
+
+    probe = sub.add_parser("probe", help="开会话并读取编辑器运行环境")
+    probe.add_argument("--exe", help="客户端可执行文件路径")
+    probe.add_argument("--visible", action="store_true", help="显示编辑器窗口")
+    probe.set_defaults(func=cmd_probe)
 
     spec = sub.add_parser("spec", help="spec 操作")
     spec_sub = spec.add_subparsers(dest="spec_cmd", required=True)
