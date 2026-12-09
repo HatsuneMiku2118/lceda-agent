@@ -16,7 +16,7 @@ W1 仓库骨架阶段，已实现：
 - `doctor` / `spec validate` 两个 CLI 子命令
 - 离线单元测试
 
-**阻塞项**：本机客户端版本 3.2.186，低于 CLI 要求的 4.1.70，编辑器命令暂不可执行。升级后可继续 W2 联调。
+环境已验证：客户端 4.1.128，`doctor` 返回 `ok:true`，`open`/`session close --destroy` 会话链路打通（`connected:true`）。
 
 ## 这是什么 / 解决什么问题
 

@@ -16,6 +16,6 @@
 | 10 | 至少 3 个可运行测试案例 | ⚠️ 仅 T1 骨架 | `tests/cases/t1_555_blinker/` | 见各案例 run.md |
 | 11 | 四层板支持 | ❌ | 见 `limitations.md` | — |
 
-## 当前阻塞
+## 环境状态
 
-本机安装的客户端版本为 3.2.186，低于 CLI 所需的 4.1.70，`lceda-pro doctor` 不可用。升级客户端后即可开始 W2 联调与第 4–8 项。
+客户端已升级至 4.1.128，`lceda-pro doctor` 返回 `ok:true`；`open --headless true` 成功返回 sessionId，`doctor` 显示 `connected:true`，`session close --destroy` 正常回收。下一步为 W2 后端联调与 W3 原理图闭环。
